@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syalon Shrestha | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070a;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.1);
+      --text: #f5f7fb;
+      --muted: #a7b0c0;
+      --line: rgba(255,255,255,0.12);
+      --glow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 28px;
+      --accent: #9cc7ff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(106, 160, 255, 0.2), transparent 28%),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.1), transparent 20%),
+        radial-gradient(circle at 80% 80%, rgba(120, 119, 198, 0.18), transparent 22%),
+        linear-gradient(180deg, #0a0d14 0%, #06070a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(0px);
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at center, black 45%, transparent 85%);
+      opacity: 0.35;
+    }
+
+    .blob {
+      position: fixed;
+      width: 34rem;
+      height: 34rem;
+      border-radius: 999px;
+      filter: blur(70px);
+      z-index: 0;
+      opacity: 0.18;
+      animation: floatBlob 16s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .blob.one { top: -8rem; left: -8rem; background: #72a8ff; }
+    .blob.two { right: -10rem; top: 22rem; background: #b4c7ff; animation-delay: -6s; }
+    .blob.three { left: 30%; bottom: -12rem; background: #8e8bff; animation-delay: -10s; }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(30px, -18px) scale(1.05); }
+      66% { transform: translate(-20px, 24px) scale(0.96); }
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      position: sticky;
+      top: 16px;
+      z-index: 20;
+      margin: 18px auto 0;
+      width: min(1120px, calc(100% - 32px));
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      background: rgba(18, 22, 34, 0.55);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(18px) saturate(140%);
+      border-radius: 999px;
+      box-shadow: var(--glow);
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: all 0.28s ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 110px 0 72px;
+    }
+
+    .hero-card {
+      width: 100%;
+      padding: 54px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: 36px;
+      backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.08) 50%, transparent 65%);
+      transform: translateX(-120%);
+      animation: shine 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0%, 85%, 100% { transform: translateX(-120%); }
+      35% { transform: translateX(120%); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #dbe8ff;
+      font-size: 0.88rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94ffb3;
+      box-shadow: 0 0 14px #94ffb3;
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(180deg, #ffffff 0%, #d9e7ff 55%, #9ec5ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 20px 0 0;
+      max-width: 700px;
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #e9f2ff, #bfd9ff);
+      color: #08101d;
+      box-shadow: 0 8px 30px rgba(156,199,255,0.25);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover { transform: translateY(-2px) scale(1.01); }
+
+    .mini-panel {
+      padding: 24px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--glow);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    .mini-panel:nth-child(2) { animation-delay: -2s; }
+    .mini-panel:nth-child(3) { animation-delay: -4s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .panel-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel-label {
+      color: #cfe0ff;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .panel-value {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    section {
+      padding: 36px 0 90px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+      margin: 0 0 14px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--glow);
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto -30% -55% auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(156,199,255,0.12), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(156,199,255,0.28);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+    }
+
+    .card.large { grid-column: span 12; }
+    .card.third { grid-column: span 4; }
+
+    .kicker {
+      color: #cfe0ff;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    ul.clean li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    ul.clean li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7fbff, #9ec5ff);
+      position: absolute;
+      left: 0;
+      top: 11px;
+      box-shadow: 0 0 14px rgba(156,199,255,0.6);
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #eaf2ff;
+      font-size: 0.94rem;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .timeline-item {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .timeline-top strong {
+      font-size: 1.08rem;
+    }
+
+    .timeline-top span {
+      color: #cbd8ed;
+      font-size: 0.92rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .contact-card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    footer {
+      padding: 20px 0 60px;
+      color: #8e97a7;
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .card, .card.third { grid-column: span 12; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 34px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-inner { flex-wrap: wrap; justify-content: center; }
+      .hero { padding-top: 120px; }
+      .hero-card { padding: 24px; border-radius: 28px; }
+      h1 { font-size: clamp(2.6rem, 14vw, 4rem); }
+      .subtitle { font-size: 1rem; }
+      .cta-row { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card reveal visible">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Available for internships</div>
+            <h1>
+              Syalon<br>
+              <span class="gradient-text">Shrestha</span>
+            </h1>
+            <p class="subtitle">
+              IT Support & Networking Student focused on troubleshooting, communication, and building reliable user experiences. I enjoy solving technical problems, supporting users clearly, and growing in network support and IT operations.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#contact">Let’s Connect</a>
+              <a class="btn btn-secondary" href="#projects">View Projects</a>
+            </div>
+          </div>
+
+          <div class="panel-stack">
+            <div class="mini-panel">
+              <div class="panel-label">Focus</div>
+              <div class="panel-value">Technical Support, Networking, Troubleshooting, Risk Analysis</div>
+            </div>
+            <div class="mini-panel">
+              <div class="panel-label">Core Tools</div>
+              <div class="panel-value">TCP/IP, DNS, DHCP, Wi-Fi, FTTH, PPPoE, HTML, CSS, JavaScript, Java, Cybersecurity Essentials</div>
+            </div>
+            <div class="mini-panel">
+              <div class="panel-label">Based In</div>
+              <div class="panel-value">Koteshwor, Mahadevsthan, Kathmandu, Nepal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-copy">
+        I am a motivated Computer Networking & IT Security student with a strong interest in technical support and networking operations. My background combines communication, troubleshooting, and practical project work, which helps me explain technical issues clearly and approach problems in a structured way.
+      </p>
+      <div class="grid">
+        <article class="card large">
+          <div class="kicker">Objective</div>
+          <h3>Growing into a strong technical support professional</h3>
+          <p>
+            To obtain a challenging Technical Support Internship where my knowledge of networking, problem-solving skills, and ability to communicate effectively can be utilized to resolve technical issues, enhance user experience, and contribute to organizational success.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Skills & Strengths</h2>
+      <p class="section-copy">
+        A blend of networking, cybersecurity foundations, and people skills suited for technical support and IT roles.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div class="kicker">Technical Skills</div>
+          <h3>Networking & IT foundations</h3>
+          <div class="skills-wrap">
+            <span class="pill">TCP/IP</span>
+            <span class="pill">DNS</span>
+            <span class="pill">DHCP</span>
+            <span class="pill">Wi‑Fi</span>
+            <span class="pill">FTTH</span>
+            <span class="pill">PPPoE</span>
+            <span class="pill">Troubleshooting</span>
+            <span class="pill">Routing</span>
+            <span class="pill">IPv4/IPv6</span>
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Java</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Cybersecurity</div>
+          <h3>Security Knowledge & Learning</h3>
+          <ul class="clean">
+            <li>Cybersecurity Essentials (network security fundamentals)</li>
+            <li>Basic understanding of threats, vulnerabilities, and risk management</li>
+            <li>Awareness of authentication, access control, and data protection</li>
+            <li>Introductory knowledge of security best practices in networks</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Professional Strengths</div>
+          <h3>Customer-focused and adaptable</h3>
+          <ul class="clean">
+            <li>Strong verbal and written communication</li>
+            <li>Customer-focused problem solving</li>
+            <li>Teamwork and adaptability</li>
+            <li>Attention to detail and documentation</li>
+            <li>Ability to explain technical issues simply</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-copy">
+        Academic and practical work that reflects my interest in networks, software, and user-oriented problem solving.
+      </p>
+      <div class="grid">
+        <article class="card third">
+          <div class="kicker">Networking</div>
+          <h3>Networking Configuration Project</h3>
+          <p>
+            Configured IPv4 and IPv6 addressing, static routing, and DHCPv6 in a simulated environment. Verified connectivity using networking tools and troubleshooting methods.
+          </p>
+        </article>
+
+        <article class="card third">
+          <div class="kicker">Java Project</div>
+          <h3>Gym Management System</h3>
+          <p>
+            Built a GUI-based Java Swing application to manage gym memberships, including attendance tracking, membership upgrades, and payment tracking.
+          </p>
+        </article>
+
+        <article class="card third">
+          <div class="kicker">Web Development</div>
+          <h3>Responsive Web Interfaces</h3>
+          <p>
+            Developed responsive web pages and user interfaces using HTML, CSS, and JavaScript, including login pages, service pages, and navigation systems.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-copy">
+        Early experience that highlights communication, coordination, and responsibility in real environments.
+      </p>
+      <div class="grid">
+        <article class="card large">
+          <div class="kicker">Current Role</div>
+          <h3>Experience Ambassador</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-top">
+                <strong>ING Skill Academy</strong>
+                <span>January 2026 – Present</span>
+              </div>
+              <p>
+                Assisted participants, supported smooth event operations, and communicated effectively with attendees and staff. This role strengthened my confidence in customer interaction, coordination, and service-oriented communication.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <h2 class="section-title">Education & Certifications</h2>
+      <p class="section-copy">
+        My academic background is centered on networking, IT security, and practical professional development.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div class="kicker">Education</div>
+          <h3>Academic Journey</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-top">
+                <strong>BSc (Hons) Computer Networking & IT Security</strong>
+                <span>2024 – Present</span>
+              </div>
+              <p>Islington College, Kathmandu</p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-top">
+                <strong>Computer Science</strong>
+                <span>2022 – 2024</span>
+              </div>
+              <p>National Infotech, Birgunj</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Achievements</div>
+          <h3>Training & Recognition</h3>
+          <ul class="clean">
+            <li>Summer Industry Enrichment – Top Performer in S.I.E.R.A Showcase</li>
+            <li>Global Professional Pathway Course (GPPC), Islington College</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Let’s Connect</h2>
+      <p class="section-copy">
+        I’m open to internship opportunities, networking roles, and technical support positions where I can learn, contribute, and grow.
+      </p>
+      <div class="contact-grid">
+        <a class="card contact-card" href="mailto:shresthasyalon@gmail.com">
+          <div class="kicker">Email</div>
+          <h3>shresthasyalon@gmail.com</h3>
+          <p>Best for job opportunities and professional communication.</p>
+        </a>
+
+        <a class="card contact-card" href="tel:+9779821160144">
+          <div class="kicker">Phone</div>
+          <h3>+977-9821160144</h3>
+          <p>Available for internships, interviews, and collaboration.</p>
+        </a>
+
+        <a class="card contact-card" href="https://www.linkedin.com/in/syalon-shrestha" target="_blank" rel="noopener noreferrer">
+          <div class="kicker">LinkedIn</div>
+          <h3>View Profile</h3>
+          <p>Connect with me professionally and explore my background.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Syalon Shrestha · Designed as a modern personal portfolio
+    </footer>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const navLinks = document.querySelectorAll('.nav a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      document.querySelectorAll('section[id]').forEach((section) => {
+        const top = section.offsetTop - 140;
+        if (window.scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach((link) => {
+        link.style.background = link.getAttribute('href') === '#' + current ? 'rgba(255,255,255,0.1)' : 'transparent';
+        link.style.color = link.getAttribute('href') === '#' + current ? '#ffffff' : '';
+      });
+    });
+  </script>
+</body>
+</html>
